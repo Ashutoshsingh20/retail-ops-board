@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetailOpsBoard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(120deg, #84fab0, #8fd3f4);
+      color: #333;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    .container {
+      margin: 10px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>RetailOpsBoard Dashboard</h1>
+  <div class="container" id="main"></div>
+  <script>
+    fetch('/dashboard-summary').then(res => res.json()).then(data => {
+      const main = document.getElementById('main');
+      main.innerHTML = `<p>Assets: ${data.assets}</p><p>Tickets: ${data.tickets}</p><p>Energy Logs: ${data.energyLogs}</p>`;
+    });
+  </script>
+</body>
+</html>
